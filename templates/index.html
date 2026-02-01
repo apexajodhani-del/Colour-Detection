@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Colour Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="hero-content">
+            <h1>Welcome to AI Colour Detection</h1>
+            <p>Discover colours around you with advanced AI algorithms.</p>
+            <div class="hero-images">
+                <img src="/static/images/color.jpeg" alt="Colourful objects">
+                <img src="/static/images/rainbow.jpeg" alt="Rainbow">
+                <img src="/static/images/palette.jpeg" alt="Colour palette">
+            </div>
+        </div>
+    </header>
+
+    <section class="colour-selection">
+        <h2>Select a Colour</h2>
+        <p>Click on any colour below to detect it!</p>
+        <div id="colour-grid">
+            {{range .}}
+            <div class="colour-box" style="background-color: rgb({{.R}}, {{.G}}, {{.B}});" data-r="{{.R}}" data-g="{{.G}}" data-b="{{.B}}"></div>
+            {{end}}
+        </div>
+        <div id="result">
+            <p id="prediction"></p>
+        </div>
+        <div id="shades-section">
+            <h3>Shades of Selected Colour</h3>
+            <div id="shades-grid"></div>
+        </div>
+    </section>
+
+    <section class="image-upload">
+        <h2>Upload an Image for Colour Detection</h2>
+        <p>Upload an image to detect and identify colours of objects.</p>
+        <div class="upload-layout">
+            <div class="left-panel">
+                <div id="image-preview">
+                    <img id="uploaded-image">
+                    <p id="click-instruction">Click on the image to detect colour at that point.</p>
+                </div>
+                <div class="button-group">
+                    <input type="file" id="file-input" name="image" accept="image/*" style="display: none;">
+                    <button class="choose-btn" id="choose-btn">Choose Image</button>
+                    <button class="upload-btn" id="upload-btn">Upload Image</button>
+                </div>
+            </div>
+            <div class="right-panel">
+                <h3>Dominant Colours</h3>
+                <div id="dominant-colours-grid"></div>
+                <h3>Colour Count</h3>
+                <p id="colour-count"></p>
+                <h3>Detected Object Colours</h3>
+                <div id="object-colours-list"></div>
+                <div class="calculation-info">
+                    <h4>How Colour Detection Works</h4>
+                    <p>Colours are detected using Euclidean distance in RGB space: √((R1-R2)² + (G1-G2)² + (B1-B2)²)</p>
+                    <p>Dominant colours are the most frequent in a resized 100x100 pixel version of the image.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="section-content">
+            <div class="section-image">
+                <img src="/static/images/how-it-works.jpg" alt="How It Works Illustration">
+            </div>
+            <div class="section-text">
+                <h2>🚀 How It Works</h2>
+                <p>Upload an image and let our AI analyze it instantly. The system resizes your image for optimal processing, extracts pixel data, and identifies dominant colours using advanced Euclidean distance algorithms. Click anywhere on the image to detect specific colours with real-time accuracy, displaying RGB values and predictions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-explanation">
+        <div class="section-content">
+            <div class="section-text">
+                <h2>🧠 AI/Algorithm Explanation</h2>
+                <p>Our system uses the Euclidean distance formula √((R1-R2)² + (G1-G2)² + (B1-B2)²) to measure colour similarity in RGB space. We maintain a database of 12 primary colours for accurate matching. The algorithm preprocesses images, analyzes pixels, and computes dominant colours efficiently for real-time results.</p>
+            </div>
+            <div class="section-image">
+                <img src="/static/images/ai-algorithm.webp" alt="AI Algorithm Diagram">
+            </div>
+        </div>
+    </section>
+
+    <section class="use-cases">
+        <div class="section-content">
+            <div class="section-image">
+                <img src="/static/images/use-cases.avif" alt="Use Cases Illustration">
+            </div>`
+            <div class="section-text">
+                <h2>🎨 Use Cases</h2>
+                <p>Perfect for graphic design, accessibility tools, education, fashion, scientific research, manufacturing quality control, and environmental monitoring. Identify colours instantly across industries, from matching fabrics to analyzing specimens, ensuring precision and efficiency in colour-related tasks.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Get Started</h2>
+            <p>Upload an image and discover the power of AI colour detection. Click on colours, identify objects, and explore the world of hues with our advanced technology.</p>
+            <button onclick="alert('Thank you for using our app!')">Start Detecting</button>
+        </div>
+    </footer>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
